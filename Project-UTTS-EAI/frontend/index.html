@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduPlatform - Online Learning Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1>🎓 EduPlatform</h1>
+            </div>
+            <div class="nav-links" id="navLinks">
+                <a href="#home" class="nav-link active">Beranda</a>
+                <a href="#courses" class="nav-link">Kursus</a>
+                <a href="#my-courses" class="nav-link" id="myCoursesLink" style="display: none;">Kursus Saya</a>
+                <div class="profile-avatar-container" id="profileAvatarContainer" style="display: none;">
+                    <div class="profile-avatar" id="profileAvatar" onclick="openSettingsModal()" title="Pengaturan Akun">
+                        <span id="profileInitials"></span>
+                    </div>
+                </div>
+                <a href="#" class="nav-link" id="loginLink">Masuk</a>
+                <a href="#" class="nav-link" id="registerLink">Daftar</a>
+                <a href="#" class="nav-link" id="logoutLink" style="display: none;">Keluar</a>
+                <span class="user-info" id="userInfo" style="display: none;"></span>
+            </div>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-background">
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+            <div class="gradient-orb orb-3"></div>
+        </div>
+        <div class="container">
+            <div class="hero-content fade-in">
+                <h1 class="hero-title">
+                    <span class="gradient-text">Belajar Lebih Mudah</span><br>
+                    Dimana Saja, Kapan Saja
+                </h1>
+                <p class="hero-subtitle">Platform pembelajaran online terbaik dengan ribuan kursus berkualitas dari instruktur berpengalaman</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="scrollToSection('courses')">Jelajahi Kursus</button>
+                    <button class="btn btn-secondary" onclick="scrollToSection('about')">Pelajari Lebih Lanjut</button>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="mouse"></div>
+        </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content slide-up">
+            <span class="close-modal" onclick="closeModal('loginModal')">&times;</span>
+            <h2>Masuk ke Akun</h2>
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="loginUsername" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Masuk</button>
+            </form>
+            <p class="modal-footer">Belum punya akun? <a href="#" onclick="openModal('registerModal'); closeModal('loginModal')">Daftar sekarang</a></p>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal" id="registerModal">
+        <div class="modal-content slide-up">
+            <span class="close-modal" onclick="closeModal('registerModal')">&times;</span>
+            <h2>Daftar Akun Baru</h2>
+            <form id="registerForm" onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="registerUsername" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="registerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Nama Lengkap</label>
+                    <input type="text" id="registerFullName" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="registerPassword" required>
+                </div>
+                <div class="form-group">
+                    <label>Role</label>
+                    <select id="registerRole">
+                        <option value="student">Student</option>
+                        <option value="instructor">Instructor</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Daftar</button>
+            </form>
+            <p class="modal-footer">Sudah punya akun? <a href="#" onclick="openModal('loginModal'); closeModal('registerModal')">Masuk</a></p>
+        </div>
+    </div>
+
+    <!-- Account Settings Modal -->
+    <div class="modal" id="settingsModal">
+        <div class="modal-content slide-up" style="max-width: 500px;">
+            <span class="close-modal" onclick="closeModal('settingsModal')">&times;</span>
+            <h2>⚙️ Pengaturan Akun</h2>
+            
+            <div class="settings-tabs">
+                <button class="tab-button active" onclick="switchTab('updateTab')">Update Profil</button>
+                <button class="tab-button" onclick="switchTab('deleteTab')">Hapus Akun</button>
+            </div>
+
+            <!-- Update Profile Tab -->
+            <div id="updateTab" class="tab-content active">
+                <form id="updateForm" onsubmit="handleUpdateProfile(event)">
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input type="text" id="updateUsername" readonly style="background: #f5f5f5;">
+                        <small style="color: var(--text-secondary);">Username tidak dapat diubah</small>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="updateEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Nama Lengkap</label>
+                        <input type="text" id="updateFullName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Role</label>
+                        <input type="text" id="updateRole" readonly style="background: #f5f5f5;">
+                        <small style="color: var(--text-secondary);">Role tidak dapat diubah</small>
+                    </div>
+                    <div class="form-group">
+                        <label>Password Baru (opsional)</label>
+                        <input type="password" id="updatePassword" placeholder="Kosongkan jika tidak ingin mengubah">
+                        <small style="color: var(--text-secondary);">Isi hanya jika ingin mengubah password</small>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Simpan Perubahan</button>
+                </form>
+            </div>
+
+            <!-- Delete Account Tab -->
+            <div id="deleteTab" class="tab-content">
+                <div class="delete-warning">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">⚠️</div>
+                    <h3>Hapus Akun</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+                        Tindakan ini tidak dapat dibatalkan. Semua data akun Anda akan dihapus secara permanen, termasuk:
+                    </p>
+                    <ul style="text-align: left; color: var(--text-secondary); margin-bottom: 1.5rem;">
+                        <li>Profil akun</li>
+                        <li>Riwayat enrollment</li>
+                        <li>Data pembayaran</li>
+                    </ul>
+                    <p style="color: var(--error-color); font-weight: 600; margin-bottom: 1.5rem;">
+                        Apakah Anda yakin ingin menghapus akun?
+                    </p>
+                    <form id="deleteForm" onsubmit="handleDeleteAccount(event)">
+                        <div class="form-group">
+                            <label>Ketik "HAPUS" untuk konfirmasi</label>
+                            <input type="text" id="deleteConfirm" placeholder="HAPUS" required>
+                        </div>
+                        <button type="submit" class="btn btn-block" style="background: var(--error-color); color: white;">
+                            Hapus Akun Permanen
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Courses Section -->
+    <section id="courses" class="courses-section">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Kursus Populer</h2>
+                <p>Pilih kursus yang sesuai dengan minat dan kebutuhan Anda</p>
+            </div>
+            
+            <div class="filters fade-in">
+                <select id="categoryFilter" onchange="loadCourses()">
+                    <option value="">Semua Kategori</option>
+                    <option value="Programming">Programming</option>
+                    <option value="Design">Design</option>
+                    <option value="Business">Business</option>
+                    <option value="Marketing">Marketing</option>
+                </select>
+                <select id="levelFilter" onchange="loadCourses()">
+                    <option value="">Semua Level</option>
+                    <option value="beginner">Pemula</option>
+                    <option value="intermediate">Menengah</option>
+                    <option value="advanced">Lanjutan</option>
+                </select>
+            </div>
+
+            <div class="courses-grid" id="coursesGrid">
+                <!-- Courses will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- My Courses Section -->
+    <section id="my-courses" class="my-courses-section" style="display: none;">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Kursus Saya</h2>
+                <p>Kursus yang sedang Anda ikuti</p>
+            </div>
+            <div class="enrollments-grid" id="enrollmentsGrid">
+                <!-- Enrollments will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="about-content fade-in">
+                <h2>Tentang EduPlatform</h2>
+                <p>EduPlatform adalah platform pembelajaran online yang dibangun dengan arsitektur microservice modern. Platform ini memungkinkan Anda untuk belajar berbagai topik dari instruktur berpengalaman dengan fleksibilitas waktu dan tempat.</p>
+                <div class="features">
+                    <div class="feature-card">
+                        <div class="feature-icon">📚</div>
+                        <h3>Ribuan Kursus</h3>
+                        <p>Pilih dari berbagai kursus berkualitas tinggi</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">👨‍🏫</div>
+                        <h3>Instruktur Berpengalaman</h3>
+                        <p>Belajar dari para ahli di bidangnya</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">⏱️</div>
+                        <h3>Fleksibel</h3>
+                        <p>Belajar kapan saja dan dimana saja</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💳</div>
+                        <h3>Pembayaran Mudah</h3>
+                        <p>Sistem pembayaran yang aman dan terpercaya</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 EduPlatform. Dibangun dengan ❤️ menggunakan Microservice Architecture</p>
+        </div>
+    </footer>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
